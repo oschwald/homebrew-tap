@@ -56,6 +56,10 @@ jobs:
           brew trust oschwald/tap
 
       - name: Check style
+        # Style does not depend on the architecture. On Intel, Homebrew has no
+        # bottles for shellcheck and its dependencies, and building them from
+        # source uses up the job's time limit.
+        if: ${{ matrix.os == 'macos-latest' }}
         # GoReleaser generates the cask on each maxminddb-mcp release. Since
         # 2.20 it writes `depends_on :macos` directly under the livecheck block
         # with no blank line, which Cask/StanzaGrouping rejects. A hand fix
